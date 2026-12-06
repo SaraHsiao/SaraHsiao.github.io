@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>蕭文婷 Sara Hsiao｜前端 / AI 應用工程師作品集</title>
+  <!-- Google Fonts: Chiron GoRound TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      /* Light Mode - 溫潤奶油色系 + 履歷森林綠 */
+      --bg-primary: #FAF6EE;
+      --bg-secondary: #F2ECE1;
+      --bg-card: #FFFFFF;
+      --text-primary: #2B2927;
+      --text-secondary: #5C5853;
+      --accent: #217A4B;
+      --accent-hover: #195E39;
+      --accent-soft: rgba(33, 122, 75, 0.1);
+      --border-color: #E5DEC9;
+      --shadow: 0 8px 24px rgba(43, 41, 39, 0.06);
+      --nav-bg: rgba(250, 246, 238, 0.92);
+    }
+
+    [data-theme="dark"] {
+      /* Dark Mode - 護眼深石板灰 + 薄荷綠 */
+      --bg-primary: #121417;
+      --bg-secondary: #1A1D23;
+      --bg-card: #1E222A;
+      --text-primary: #F1F3F5;
+      --text-secondary: #A3ABB5;
+      --accent: #38B273;
+      --accent-hover: #48C785;
+      --accent-soft: rgba(56, 178, 115, 0.14);
+      --border-color: #2E3440;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+      --nav-bg: rgba(18, 20, 23, 0.92);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    /* 全局防止 SVG 在 Flex 縮放時被擠壓 */
+    svg { flex-shrink: 0; }
+
+    body {
+      font-family: 'Chiron GoRound TC', 'jf-openhuninn', 'Inter', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.75;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* 0. 整體 max-width 1200px，左右 padding 16px */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Navbar & Active ScrollSpy 狀態 */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+    }
+    .nav-inner {
+      display: flex; justify-content: space-between; align-items: center;
+      height: 68px;
+    }
+    .brand {
+      font-weight: 700; font-size: 1.2rem; color: var(--accent);
+      text-decoration: none; display: flex; align-items: center; gap: 8px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 24px; }
+    .nav-links a.nav-item {
+      text-decoration: none; color: var(--text-secondary);
+      font-size: 0.95rem; font-weight: 600;
+      padding: 6px 2px; position: relative;
+      transition: color 0.2s;
+    }
+    .nav-links a.nav-item:hover,
+    .nav-links a.nav-item.active {
+      color: var(--accent);
+    }
+    .nav-links a.nav-item::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; bottom: -2px;
+      height: 2.5px;
+      border-radius: 999px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transition: transform 0.22s ease;
+    }
+    .nav-links a.nav-item.active::after {
+      transform: scaleX(1);
+    }
+
+    .theme-btn {
+      background: var(--bg-secondary); border: 1px solid var(--border-color);
+      color: var(--text-primary); border-radius: 999px;
+      padding: 6px 14px; cursor: pointer; display: flex; align-items: center; gap: 6px;
+      font-family: inherit; font-size: 0.85rem; font-weight: 700; transition: all 0.2s;
+    }
+    .theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* 1. 關於我 | About Me */
+    section { padding: 48px 0; scroll-margin-top: 72px; }
+    .hero { padding: 48px 0 40px; }
+    .section-eyebrow {
+      font-size: 0.9rem; font-weight: 700; letter-spacing: 1px;
+      color: var(--accent); margin-bottom: 20px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .profile-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+    .avatar-circle {
+      width: 132px;
+      height: 132px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: 3px solid var(--accent);
+      background: var(--bg-card);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+    }
+    .avatar-circle img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .profile-title-group h1 {
+      font-size: 2.15rem; line-height: 1.25; margin-bottom: 6px;
+    }
+    .profile-subtitle {
+      color: var(--accent); font-size: 1.12rem; font-weight: 700;
+    }
+
+    @media (min-width: 768px) {
+      .hero { padding: 60px 0 48px; }
+      .profile-header {
+        flex-direction: row;
+        align-items: center;
+        text-align: left;
+        gap: 28px;
+        margin-bottom: 32px;
+      }
+      .avatar-circle { width: 148px; height: 148px; }
+      .profile-title-group h1 { font-size: 2.4rem; }
+      .profile-subtitle { font-size: 1.25rem; }
+    }
+
+    /* 2. 自介內容 Frame */
+    .about-frame {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+    }
+    @media (min-width: 768px) {
+      .about-frame { padding: 36px 40px; }
+    }
+    .about-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .about-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: var(--text-secondary);
+      font-size: 18px;
+      line-height: 1.8;
+    }
+    .about-list li svg {
+      color: var(--accent);
+      width: 1.1em;
+      height: 1.1em;
+      margin-top: 0.35em;
+    }
+    .about-jump-link {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1.5px dashed var(--accent);
+      padding-bottom: 1px;
+      transition: all 0.2s;
+    }
+    .about-jump-link:hover {
+      color: var(--accent-hover);
+      border-bottom-style: solid;
+      background: var(--accent-soft);
+      border-radius: 4px;
+    }
+
+    .cert-link {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--bg-secondary); border: 1px solid var(--border-color);
+      color: var(--text-primary); text-decoration: none;
+      padding: 9px 16px; border-radius: 12px; margin: 4px 0 22px;
+      font-size: 0.95rem; font-weight: 700; transition: all 0.2s;
+    }
+    .cert-link svg { width: 1em; height: 1em; }
+    .cert-link:hover {
+      border-color: var(--accent); color: var(--accent); transform: translateY(-1px);
+    }
+
+    .cta-group { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      min-height: 44px;
+      padding: 10px 20px; border-radius: 10px; font-family: inherit; font-weight: 700;
+      text-decoration: none; font-size: 0.95rem; line-height: 1.2;
+      transition: all 0.2s; cursor: pointer; border: 1px solid transparent;
+    }
+    .btn svg { width: 1em; height: 1em; }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); transform: translateY(-1px); }
+    .btn-outline {
+      background: var(--bg-primary); color: var(--text-primary);
+      border-color: var(--border-color);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    .section-header { margin-bottom: 32px; }
+    .section-header h2 { font-size: 1.75rem; display: flex; align-items: center; gap: 10px; }
+    .section-header p { color: var(--text-secondary); margin-top: 6px; font-size: 1rem; }
+
+    /* 3. 專案逐步條列式顯示 */
+    .project-list {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .project-row {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      transition: border-color 0.2s;
+      scroll-margin-top: 92px;
+    }
+    .project-row:hover { border-color: var(--accent); }
+
+    @media (min-width: 768px) {
+      .project-row {
+        flex-direction: row;
+        align-items: flex-start;
+        padding: 32px;
+        gap: 32px;
+      }
+    }
+
+    /* 左側 Thumb 縮圖區：Dark/Light 統一使用 var(--bg-card) */
+    .project-thumb {
+      width: 100%;
+      flex-shrink: 0;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      cursor: zoom-in;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+    }
+    @media (min-width: 768px) {
+      .project-thumb {
+        width: 280px;
+        min-height: 200px;
+      }
+    }
+    .project-thumb img {
+      max-width: 100%;
+      max-height: 240px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: 10px;
+      transition: transform 0.3s ease;
+    }
+    .project-thumb:hover img { transform: scale(1.03); }
+
+    /* 右側文案與說明圖區 */
+    .project-body { flex: 1; min-width: 0; }
+    .card-tag {
+      font-size: 0.8rem; font-weight: 700; color: var(--accent);
+      text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 6px;
+    }
+    .project-body h3 { font-size: 1.35rem; margin-bottom: 10px; }
+    .project-summary {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      margin-bottom: 16px;
+    }
+    .gpu-note {
+      font-size: 13px;
+      color: var(--text-secondary);
+      background: var(--bg-secondary);
+      border-left: 3px solid var(--accent);
+      padding: 8px 12px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+    }
+
+    /* 文案內的說明圖網格：Dark/Light 統一使用 var(--bg-card) */
+    .gallery-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .gallery-item {
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg-card);
+      cursor: zoom-in;
+      display: flex;
+      flex-direction: column;
+    }
+    .gallery-img-box {
+      width: 100%;
+      height: 140px;
+      padding: 8px;
+      background: var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    @media (min-width: 768px) {
+      .gallery-img-box { height: 160px; }
+    }
+    .gallery-img-box img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: 8px;
+      transition: transform 0.25s ease;
+    }
+    .gallery-item:hover .gallery-img-box img { transform: scale(1.04); }
+    .gallery-caption {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      padding: 7px 10px;
+      text-align: center;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border-color);
+    }
+
+    /* 操作列與按鈕同高 RWD（~576 垂直滿版 width 100% / 576~ 水平並排 width auto） */
+    .project-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .project-controls .tech-toggle-btn,
+    .project-controls .btn {
+      width: 100%;
+      min-height: 44px;
+      justify-content: center;
+    }
+    @media (min-width: 576px) {
+      .project-controls {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .project-controls .tech-toggle-btn,
+      .project-controls .btn {
+        width: auto;
+      }
+    }
+
+    .tech-toggle-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--accent-soft); color: var(--accent);
+      border: 1px solid transparent; border-radius: 10px;
+      padding: 10px 20px; font-family: inherit; font-size: 0.95rem; font-weight: 700;
+      line-height: 1.2; cursor: pointer; transition: all 0.2s;
+    }
+    .tech-toggle-btn svg { width: 1em; height: 1em; }
+    .tech-toggle-btn:hover { border-color: var(--accent); }
+
+    .tech-collapse {
+      display: none;
+      margin-top: 16px;
+      padding: 22px 24px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      animation: fadeIn 0.25s ease;
+    }
+    .tech-collapse.open { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tech-collapse ul {
+      padding-left: 22px;
+      color: var(--text-secondary);
+      font-size: 17px;
+      line-height: 1.75;
+      margin-bottom: 16px;
+    }
+    .tech-collapse li { margin-bottom: 10px; }
+    .tech-collapse li strong { color: var(--text-primary); }
+    .tech-stack { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .tech-stack span {
+      background: var(--bg-card); color: var(--accent);
+      border: 1px solid var(--border-color);
+      font-size: 0.85rem; padding: 4px 12px; border-radius: 6px; font-weight: 700;
+    }
+    .collapse-close-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: var(--bg-card); color: var(--text-secondary);
+      border: 1px solid var(--border-color); border-radius: 8px;
+      padding: 7px 14px; font-family: inherit; font-size: 0.88rem; font-weight: 700;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .collapse-close-btn svg { width: 1em; height: 1em; }
+    .collapse-close-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+    /* Experience 逐筆條列式 */
+    .exp-list { display: grid; gap: 20px; }
+    .exp-item {
+      background: var(--bg-card); border: 1px solid var(--border-color);
+      border-left: 4px solid var(--accent); border-radius: 14px; padding: 24px 28px;
+      box-shadow: var(--shadow);
+    }
+    .exp-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .exp-top h3 { font-size: 1.25rem; }
+    .exp-period { color: var(--accent); font-weight: 700; font-size: 0.98rem; }
+    .exp-item ul {
+      padding-left: 22px;
+      color: var(--text-secondary);
+      font-size: 17px;
+      line-height: 1.75;
+    }
+    .exp-item li { margin-bottom: 8px; }
+
+    /* Footer（全斷點垂直堆疊不擠壓：~576: 1/2/3/5/4；576~ / 768~ / 992~: 1 2 / 3 / 5 / 4） */
+    footer {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+      padding: 40px 0 32px;
+      margin-top: 32px;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+    .footer-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .footer-identity {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .footer-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .footer-role {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .footer-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.94rem;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      margin-top: 6px;
+    }
+    .footer-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.94rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--accent); }
+    footer svg {
+      width: 1em;
+      height: 1em;
+    }
+
+    /* >= 576px（涵蓋 768~ 與 992~）：1 2 並排第一行，其餘依序 3 -> 5 -> 4 垂直堆疊 */
+    @media (min-width: 576px) {
+      .footer-identity {
+        flex-direction: row;
+        align-items: baseline;
+        gap: 12px;
+      }
+    }
+
+    .footer-bottom {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.82rem;
+    }
+
+    /* 右側懸浮快捷工具列 (Fixed Right Dock) */
+    .floating-dock {
+      position: fixed;
+      right: 16px;
+      bottom: 0;
+      transform: translateY(-50%);
+      z-index: 150;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .dock-item {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.2s ease;
+    }
+    .dock-item:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      transform: translateX(-3px);
+    }
+    
+    .dock-item::before {
+      content: attr(data-tooltip);
+      position: absolute;
+      right: 56px;
+      background: var(--text-primary);
+      color: var(--bg-primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    .dock-item:hover::before { opacity: 1; }
+    .floating-dock svg {
+      width: 16px;
+    }
+    #backToTop {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(10px);
+    }
+    #backToTop.visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    #backToTop.visible:hover { transform: translateX(-3px); }
+
+    /* 圖片放大預覽 Lightbox Modal */
+    .lightbox-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8);
+      display: none; align-items: center; justify-content: center; z-index: 300; padding: 20px;
+    }
+    .lightbox-backdrop.active { display: flex; }
+    .lightbox-content {
+      max-width: 90vw; max-height: 88vh; text-align: center;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .lightbox-content img {
+      max-width: 100%; max-height: 74vh; border-radius: 14px;
+      background: var(--bg-card); padding: 10px;
+      box-shadow: 0 12px 36px rgba(0,0,0,0.5);
+    }
+    .lightbox-caption { color: #fff; margin-top: 12px; font-weight: 700; font-size: 1rem; }
+
+    @media (max-width: 767px) {
+      .nav-links a.nav-item { display: none; }
+      .floating-dock { right: 10px; }
+      .dock-item { width: 42px; height: 42px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="#about" class="brand"><i data-lucide="swords" size="20"></i> Sara Hsiao</a>
+      <nav class="nav-links" id="topNav">
+        <a href="#about" class="nav-item active">關於我</a>
+        <a href="#projects" class="nav-item">AI 專案</a>
+        <a href="#experience" class="nav-item">實戰經歷</a>
+        <a href="#contact" class="nav-item">聯絡方式</a>
+        <button id="themeToggle" class="theme-btn" aria-label="切換深淺色模式">
+          <i data-lucide="moon" id="themeIcon" size="16"></i>
+          <span id="themeText">深色模式</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. 關於我 | About Me -->
+    <section id="about" class="hero">
+      <div class="section-eyebrow">
+        <i data-lucide="user-check" size="18"></i> 關於我 ｜ About Me
+      </div>
+
+      <div class="profile-header">
+        <div class="avatar-circle">
+          <img src="assets/avatar.png" alt="蕭文婷 Sara Hsiao">
+        </div>
+        <div class="profile-title-group">
+          <h1>蕭文婷</h1>
+          <p class="profile-subtitle">Sara Hsiao｜六年前端實戰 × 雲端 AI 應用開發</p>
+        </div>
+      </div>
+
+      <!-- 2. 自介內容 Frame -->
+      <div class="about-frame">
+        <ul class="about-list">
+          <li>
+            <i data-lucide="check-circle-2"></i>
+            <span>具備從 UI/UX 規劃、前端切版到第三方 API 串接的完整開發實力，曾獨立交付多項大型客製化專案（涵蓋金融、政府與知名商業品牌，維持 100% 準時交付紀錄）。</span>
+          </li>
+          <li>
+            <i data-lucide="check-circle-2"></i>
+            <span>近期專精於 FastAPI、Gemini API、Docker 與 GCP Cloud Run 雲端部署，獨立完成 <a href="#proj-eco" class="about-jump-link">ESG 永續碳盤查系統（Eco-Agent）</a> 及 <a href="#proj-stock" class="about-jump-link">台股新聞情緒分析戰情室</a>，擅長將 LLM 技術轉化為具備防護機制與商業價值的穩定產品。</span>
+          </li>
+        </ul>
+
+        <div>
+          <a href="https://learn.nvidia.com/certificates?id=wWNxcxibT7WemopjzuszAg" target="_blank" rel="noopener noreferrer" class="cert-link">
+            <i data-lucide="award" style="color: var(--accent);"></i>
+            <span>NVIDIA 提示工程認證 (Click Me)</span>
+            <i data-lucide="external-link"></i>
+          </a>
+        </div>
+
+        <div class="cta-group">
+          <a href="#projects" class="btn btn-primary"><i data-lucide="layers"></i> 瀏覽雲端 AI 專案</a>
+          <a href="https://www.linkedin.com/in/sarahsiao99/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            <i data-lucide="users"></i> LinkedIn
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 專案部分 -->
+    <section id="projects">
+      <div class="section-header">
+        <h2><i data-lucide="cpu" size="26" style="color: var(--accent);"></i> AI Projects / 實戰專案作品</h2>
+        <p>點擊任一圖片可放大檢視細節；點擊「查看技術」可展開完整系統架構與工程防禦實作。</p>
+      </div>
+
+      <div class="project-list">
+        <!-- 專案 1：Eco-Agent -->
+        <article id="proj-eco" class="project-row">
+          <div class="project-thumb" onclick="openLightbox('assets/eco-avatar.png', 'Eco-Agent 永續智慧助理專屬角色')">
+            <img src="assets/eco-avatar.png" alt="Eco-Agent Avatar">
+          </div>
+          <div class="project-body">
+            <div class="card-tag">01 ｜ Enterprise ESG & LINE Bot</div>
+            <h3>ESG 智慧碳排與永續助理 (Eco-Agent)</h3>
+            <p class="project-summary">
+              專為個人與中小企業打造的雙軌永續 LINE 助理。透過直覺的兩層式圖文選單，個人端可拍照計算餐點碳足跡與通勤減碳打卡；企業端整合能耗速算、碳費法規快訊與 ESG 評鑑自檢，大幅降低企業導入永續盤查的門檻。
+            </p>
+
+            <div class="gallery-strip">
+              <div class="gallery-item" onclick="openLightbox('assets/eco-qr.png', '掃描 QR Code 立即體驗 Eco-Agent')">
+                <div class="gallery-img-box">
+                  <img src="assets/eco-qr.png" alt="Eco-Agent LINE QR Code">
+                </div>
+                <span class="gallery-caption">LINE 體驗 QR Code</span>
+              </div>
+              <div class="gallery-item" onclick="openLightbox('assets/eco-personal.jpg', 'Rich Menu：個人減碳生活模式')">
+                <div class="gallery-img-box">
+                  <img src="assets/eco-personal.jpg" alt="Eco-Agent 個人選單">
+                </div>
+                <span class="gallery-caption">Rich Menu：個人模式</span>
+              </div>
+              <div class="gallery-item" onclick="openLightbox('assets/eco-enterprise.jpg', 'Rich Menu：企業永續合規模式')">
+                <div class="gallery-img-box">
+                  <img src="assets/eco-enterprise.jpg" alt="Eco-Agent 企業選單">
+                </div>
+                <span class="gallery-caption">Rich Menu：企業模式</span>
+              </div>
+            </div>
+
+            <div class="project-controls">
+              <button class="tech-toggle-btn" onclick="toggleTech('tech-eco', this)">
+                <i data-lucide="code-2"></i> 查看技術
+              </button>
+              <button class="btn btn-primary" onclick="openLightbox('assets/eco-qr.png', '請使用手機 LINE 掃描 QR Code 加入 Eco-Agent 好友體驗')">
+                <i data-lucide="link"></i> 看看網站
+              </button>
+            </div>
+
+            <div id="tech-eco" class="tech-collapse">
+              <ul>
+                <li><strong>雙軌系統與互動設計：</strong>串接 LINE Messaging API 設計兩層式動態 Rich Menu，支援個人與企業上下文無縫切換。</li>
+                <li><strong>意圖防護與 Harness 工程驗證：</strong>採用 FastAPI、PostgreSQL 與 Gemini API 實作意圖邊界控制（Intent Guardrails）；建立自動化 <strong>Harness Engineering 驗證架構</strong>，針對多情境對話、數據計算與異常邊界進行回歸測試。</li>
+                <li><strong>雲端原生容器部署：</strong>透過 Docker 容器化封裝並部署於 GCP Cloud Run（搭配環境變數與金鑰隔離），確保微服務高可用性與資安合規。</li>
+              </ul>
+              <div class="tech-stack">
+                <span>FastAPI</span><span>Gemini API</span><span>PostgreSQL</span><span>Harness Engineering</span><span>Docker</span><span>GCP Cloud Run</span>
+              </div>
+              <button class="collapse-close-btn" onclick="closeTech('tech-eco')">
+                <i data-lucide="chevron-up"></i> 顯示更少
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 專案 2：台股新聞情緒分析 -->
+        <article id="proj-stock" class="project-row">
+          <div class="project-thumb" onclick="openLightbox('assets/stock-dashboard.png', '台股新聞情緒分析與智能決策戰情室')">
+            <img src="assets/stock-dashboard.png" alt="台股新聞情緒分析戰情室">
+          </div>
+          <div class="project-body">
+            <div class="card-tag">02 ｜ FinTech & Data Pipeline</div>
+            <h3>台股新聞情緒分析及智慧查詢 (Web App)</h3>
+            <p class="project-summary">
+              整合市場恐慌指標、三大法人籌碼動向與財經新聞情緒判讀的投資戰情室。內建「查股小助手」對話視窗，輸入股號或股名即可快速彙整個股籌碼與相關族群連動分析，輔助投資人排除雜訊、理性決策。
+            </p>
+
+            <div class="gallery-strip">
+              <div class="gallery-item" onclick="openLightbox('assets/stock-rank.jpg', '全市場個股漲跌總覽與即時排序')">
+                <div class="gallery-img-box">
+                  <img src="assets/stock-rank.jpg" alt="個股漲跌排序">
+                </div>
+                <span class="gallery-caption">個股漲跌排序總覽</span>
+              </div>
+              <div class="gallery-item" onclick="openLightbox('assets/stock-bot.png', '查股小助手對話機器人與族群連動查詢')">
+                <div class="gallery-img-box">
+                  <img src="assets/stock-bot.png" alt="查股小助手聊天機器人">
+                </div>
+                <span class="gallery-caption">查股小助手聊天機器人</span>
+              </div>
+            </div>
+
+            <div class="project-controls">
+              <button class="tech-toggle-btn" onclick="toggleTech('tech-stock', this)">
+                <i data-lucide="code-2"></i> 查看技術
+              </button>
+              <a href="https://tw-stock-api-968129859271.asia-east1.run.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                <i data-lucide="link"></i> 看看網站
+              </a>
+            </div>
+
+            <div id="tech-stock" class="tech-collapse">
+              <ul>
+                <li><strong>自動化資料管線 (Data Pipeline)：</strong>運用 Python 實作定時排程，透過 RESTful API 串接 FinMind、yfinance 與鉅亨網新聞資料源，精準擷取並清洗核心籌碼（三大法人、融資融券）與國際、財經新聞。</li>
+                <li><strong>Intent Routing 意圖邊界控制：</strong>實作專屬查股聊天機器人，嚴格針對股號與股名進行關鍵字對應與過濾，防止無效查詢與 Token 濫用。</li>
+                <li><strong>高可用性與狀態同步：</strong>結合 Cloud SQL (PostgreSQL) 與 Cloud Scheduler；解決 Cloud Run 多容器自動縮放下的分散式節流與原子搶佔問題。</li>
+              </ul>
+              <div class="tech-stack">
+                <span>Python</span><span>RESTful API</span><span>Cloud SQL (PostgreSQL)</span><span>Cloud Scheduler</span><span>GCP Cloud Run</span>
+              </div>
+              <button class="collapse-close-btn" onclick="closeTech('tech-stock')">
+                <i data-lucide="chevron-up"></i> 顯示更少
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 專案 3：狗狗便便健康 AI 分析儀 -->
+        <article id="proj-poop" class="project-row">
+          <div class="project-thumb" onclick="openLightbox('assets/poop-upload.png', '狗狗便便健康 AI 分析儀 - 上傳介面')">
+            <img src="assets/poop-upload.png" alt="狗狗便便健康 AI 分析儀">
+          </div>
+          <div class="project-body">
+            <div class="card-tag">03 ｜ Vision AI Microservice</div>
+            <h3>狗狗便便健康 AI 分析儀 (API 模組)</h3>
+            <p class="project-summary">
+              為毛孩飼主設計的日常健康快篩工具。只需上傳照片，系統即自動對照獸醫 1–7 級糞便評分表，產出質地形態、外觀顏色、健康狀態評估與照護飲食建議報告，協助飼主提早察覺毛孩腸胃異常。
+            </p>
+
+            <div class="gallery-strip">
+              <div class="gallery-item" onclick="openLightbox('assets/poop-upload.png', '前端上傳介面與防呆檢核')">
+                <div class="gallery-img-box">
+                  <img src="assets/poop-upload.png" alt="便便分析上傳介面">
+                </div>
+                <span class="gallery-caption">1. 照片上傳與格式檢核</span>
+              </div>
+              <div class="gallery-item" onclick="openLightbox('assets/poop-result.png', '結構化 1-7 級健康評分與照護建議報告')">
+                <div class="gallery-img-box">
+                  <img src="assets/poop-result.png" alt="便便分析結果報告">
+                </div>
+                <span class="gallery-caption">2. 結構化健康評估報告</span>
+              </div>
+            </div>
+
+            <div class="project-controls">
+              <button class="tech-toggle-btn" onclick="toggleTech('tech-poop', this)">
+                <i data-lucide="code-2"></i> 查看技術
+              </button>
+              <a href="https://stool-api-968129859271.asia-east1.run.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                <i data-lucide="link"></i> 看看網站
+              </a>
+            </div>
+
+            <div id="tech-poop" class="tech-collapse">
+              <ul>
+                <li><strong>極輕量微服務架構：</strong>以 FastAPI 實作，支援 LINE Bot 與 Web 輕量串接，確保系統邊界清楚、互不影響。</li>
+                <li><strong>確定性輸出契約：</strong>串接 Gemini Flash Lite 進行視覺判讀，規範 10 組固定結構化欄位與 12 種機器可讀錯誤碼，嚴格切分系統異常與用戶邊界。</li>
+                <li><strong>雲端原生部署：</strong>使用 Docker 容器化打包，部署至 GCP Cloud Run（搭配環境變數隔離）。</li>
+              </ul>
+              <div class="tech-stack">
+                <span>FastAPI</span><span>Gemini Flash Lite</span><span>JSON Schema</span><span>Docker</span><span>GCP Cloud Run</span>
+              </div>
+              <button class="collapse-close-btn" onclick="closeTech('tech-poop')">
+                <i data-lucide="chevron-up"></i> 顯示更少
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 專案 4：AI 寵物影音自動生成系統 -->
+        <article id="proj-pet" class="project-row">
+          <div class="project-thumb" onclick="openLightbox('assets/pet-1.png', '固定角色卡轉多場景分鏡圖生成流程')">
+            <img src="assets/pet-1.png" alt="AI 寵物影音自動生成系統">
+          </div>
+          <div class="project-body">
+            <div class="card-tag">04 ｜ Multimodal Workflow & Pipeline</div>
+            <h3>AI 寵物影音自動生成系統 (Workflow & Pipeline)</h3>
+            <p class="project-summary">
+              從毛孩特徵出發，自動生成 3D 療癒風格角色卡、連貫故事分鏡圖、背景配樂與繁中字幕短影音的端到端自動化創作管線。
+            </p>
+            <p class="gpu-note">
+              ※ 註：因影片生成（Image-to-Video）推論高度耗費 GPU 算力資源，基於雲端營運成本考量，此管線採本機與雲端 API 混合編排驗證，未部署常駐雲端服務。
+            </p>
+
+            <div class="gallery-strip">
+              <div class="gallery-item" onclick="openLightbox('assets/pet-2.png', '多品種 3D 毛孩角色 IP 資產庫')">
+                <div class="gallery-img-box">
+                  <img src="assets/pet-2.png" alt="多品種 3D 角色設定">
+                </div>
+                <span class="gallery-caption">多品種 3D 角色卡設計</span>
+              </div>
+              <div class="gallery-item" onclick="openLightbox('assets/pet-1.png', '角色定裝轉情境分鏡圖一致性控管')">
+                <div class="gallery-img-box">
+                  <img src="assets/pet-1.png" alt="角色轉分鏡圖">
+                </div>
+                <span class="gallery-caption">角色定裝 → 情境分鏡</span>
+              </div>
+            </div>
+
+            <div class="project-controls">
+              <button class="tech-toggle-btn" onclick="toggleTech('tech-pet', this)">
+                <i data-lucide="code-2"></i> 查看技術
+              </button>
+              <a href="https://youtube.com/shorts/gZp1G6gvAW4?si=iQANMdswfhOLdnyd" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                <i data-lucide="play-circle"></i> 觀看生成短片 (YouTube)
+              </a>
+            </div>
+
+            <div id="tech-pet" class="tech-collapse">
+              <ul>
+                <li><strong>端到端自動化管線：</strong>設計 11 步無人值守生成管線，串接 Gemini、Google Veo 與 Lyria API，實現從腳本分鏡到多模態影音的自動化合成。</li>
+                <li><strong>模組化提示詞與一致性控管：</strong>透過結構化上下文規範與固定角色參數設定，解決多步驟生成過程中的風格偏移與幻覺問題，確保跨分鏡特徵一致。</li>
+                <li><strong>自動化影音後製：</strong>整合本機 FFmpeg 腳本，自動執行轉場特效、音軌混音與繁中字幕渲染輸出。</li>
+              </ul>
+              <div class="tech-stack">
+                <span>Python Pipeline</span><span>Gemini API</span><span>Google Veo</span><span>Lyria</span><span>FFmpeg</span>
+              </div>
+              <button class="collapse-close-btn" onclick="closeTech('tech-pet')">
+                <i data-lucide="chevron-up"></i> 顯示更少
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Experience / 實戰工作經歷 -->
+    <section id="experience">
+      <div class="section-header">
+        <h2><i data-lucide="briefcase" size="26" style="color: var(--accent);"></i> Experience / 實戰工作經歷</h2>
+      </div>
+      <div class="exp-list">
+        <div class="exp-item">
+          <div class="exp-top">
+            <h3>IOT 物聯網公司｜前端工程師</h3>
+            <span class="exp-period">2023 - 2025</span>
+          </div>
+          <ul>
+            <li>主導 UI/UX 互動流程設計與系統前端開發，獨立交付人事管理、廠務監控及 ECharts 數據戰情室等企業級內部系統。</li>
+            <li>運用 PHP 獨立開發後端服務並串接 OpenWeather 等 RESTful API，設計高效能輪詢機制，實現即時伺服器狀態監控與高穩定運行。</li>
+          </ul>
+        </div>
+        <div class="exp-item">
+          <div class="exp-top">
+            <h3>網頁設計與數位行銷公司｜前端工程師</h3>
+            <span class="exp-period">2019 - 2023</span>
+          </div>
+          <ul>
+            <li>獨立負責金融機構、政府單位及大型商業品牌（如亞尼克等）之高流量活動網站與品牌官網前端開發。</li>
+            <li>具備高度客製化與動態互動（GSAP / Swiper）實作能力，精準符合跨瀏覽器相容性與響應式（RWD）規範，維持 100% 專案準時交付紀錄。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 5. Footer（~576: 1 / 2 / 3 / 5 / 4；576~ / 768~ / 992~: 1 2 / 3 / 5 / 4） -->
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-stack">
+        <!-- 1. 名字 & 2. 稱謂 -->
+        <div class="footer-identity">
+          <span class="footer-name">蕭文婷 Sara Hsiao</span>
+          <span class="footer-role">前端 / AI 應用工程師</span>
+        </div>
+
+        <!-- 3. 區域 -->
+        <div class="footer-meta">
+          <i data-lucide="map-pin"></i>
+          <span>新北市土城區</span>
+        </div>
+
+        <!-- 5. 專注標語 -->
+        <div class="footer-meta">
+          <i data-lucide="bot"></i>
+          <span>專注於高可用性前端架構與企業級 AI 應用落地</span>
+        </div>
+
+        <!-- 4. mail、phone、line、linkedin(users icon) -->
+        <div class="footer-links">
+          <a href="mailto:kafeidou0909@gmail.com"><i data-lucide="mail"></i> kafeidou0909@gmail.com</a>
+          <a href="tel:0983385623"><i data-lucide="phone"></i> 0983-385-623</a>
+          <a href="https://line.me/ti/p/~kafeidou0909" target="_blank" rel="noopener noreferrer"><i data-lucide="message-circle"></i> kafeidou0909</a>
+          <a href="https://www.linkedin.com/in/sarahsiao99/" target="_blank" rel="noopener noreferrer"><i data-lucide="users"></i> LinkedIn</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Sara Hsiao. All Rights Reserved.</span>
+        <span>Built with HTML5, CSS Variables & Vanilla JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 右側懸浮快捷工具列 -->
+  <aside class="floating-dock" aria-label="快速聯絡與導覽工具">
+    <a href="mailto:kafeidou0909@gmail.com" class="dock-item" data-tooltip="寄送 Email" aria-label="寄送 Email">
+      <i data-lucide="mail" size="20"></i>
+    </a>
+    <a href="tel:0983385623" class="dock-item" data-tooltip="撥打手機 0983-385-623" aria-label="撥打手機">
+      <i data-lucide="phone" size="20"></i>
+    </a>
+    <a href="https://line.me/ti/p/~kafeidou0909" target="_blank" rel="noopener noreferrer" class="dock-item" data-tooltip="加 LINE 好友 (kafeidou0909)" aria-label="加 LINE 好友">
+      <i data-lucide="message-circle" size="20"></i>
+    </a>
+    <button id="backToTop" class="dock-item" data-tooltip="回到頂部" aria-label="回到頂部" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+      <i data-lucide="arrow-up" size="20"></i>
+    </button>
+  </aside>
+
+  <!-- 圖片放大預覽 Lightbox -->
+  <div id="lightbox" class="lightbox-backdrop" onclick="closeLightbox()">
+    <div class="lightbox-content" onclick="event.stopPropagation()">
+      <img id="lightboxImg" src="" alt="預覽大圖">
+      <p id="lightboxCaption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    const htmlEl = document.documentElement;
+    const toggleBtn = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeText = document.getElementById('themeText');
+
+    function applyTheme(theme) {
+      htmlEl.setAttribute('data-theme', theme);
+      localStorage.setItem('theme', theme);
+      themeIcon.setAttribute('data-lucide', theme === 'dark' ? 'sun' : 'moon');
+      themeText.textContent = theme === 'dark' ? '淺色模式' : '深色模式';
+      lucide.createIcons();
+    }
+
+    const savedTheme = localStorage.getItem('theme') ||
+      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    applyTheme(savedTheme);
+
+    toggleBtn.addEventListener('click', () => {
+      const nextTheme = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(nextTheme);
+    });
+
+    function toggleTech(id, btn) {
+      const el = document.getElementById(id);
+      const isOpen = el.classList.toggle('open');
+      btn.innerHTML = isOpen
+        ? '<i data-lucide="chevron-up"></i> 收合技術'
+        : '<i data-lucide="code-2"></i> 查看技術';
+      lucide.createIcons();
+    }
+
+    function closeTech(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('open');
+      const btn = el.previousElementSibling.querySelector('.tech-toggle-btn');
+      if (btn) {
+        btn.innerHTML = '<i data-lucide="code-2"></i> 查看技術';
+        lucide.createIcons();
+      }
+    }
+
+    function openLightbox(src, caption) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxCaption').textContent = caption;
+      document.getElementById('lightbox').classList.add('active');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+    }
+
+    const backToTopBtn = document.getElementById('backToTop');
+    const navItems = document.querySelectorAll('.nav-links a.nav-item');
+    const trackTargets = [
+      document.getElementById('about'),
+      document.getElementById('projects'),
+      document.getElementById('experience'),
+      document.getElementById('contact')
+    ];
+
+    function setActiveNav(id) {
+      navItems.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+      });
+    }
+
+    navItems.forEach(link => {
+      link.addEventListener('click', () => {
+        const targetId = link.getAttribute('href').replace('#', '');
+        setActiveNav(targetId);
+      });
+    });
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > window.innerHeight * 0.5) {
+        backToTopBtn.classList.add('visible');
+      } else {
+        backToTopBtn.classList.remove('visible');
+      }
+
+      if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 40) {
+        setActiveNav('contact');
+        return;
+      }
+
+      const scrollPos = window.scrollY + 140;
+      for (let i = trackTargets.length - 1; i >= 0; i--) {
+        const section = trackTargets[i];
+        if (section && section.offsetTop <= scrollPos) {
+          setActiveNav(section.id);
+          break;
+        }
+      }
+    });
+  </script>
+</body>
+</html>
