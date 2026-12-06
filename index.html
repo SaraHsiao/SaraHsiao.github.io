@@ -47,11 +47,17 @@
     /* 全局防止 SVG 在 Flex 縮放時被擠壓 */
     svg { flex-shrink: 0; }
 
+    @media (min-width: 576px) {
+      .d-sm-none {
+        display: none;
+      }
+    }
+
     body {
       font-family: 'Chiron GoRound TC', 'jf-openhuninn', 'Inter', sans-serif;
       background-color: var(--bg-primary);
       color: var(--text-primary);
-      line-height: 1.75;
+      line-height: 1.26;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
@@ -71,13 +77,13 @@
     }
     .nav-inner {
       display: flex; justify-content: space-between; align-items: center;
-      height: 68px;
+      /* height: 68px; */ padding: 16px; gap: 6px; flex-wrap: wrap;
     }
     .brand {
       font-weight: 700; font-size: 1.2rem; color: var(--accent);
       text-decoration: none; display: flex; align-items: center; gap: 8px;
     }
-    .nav-links { display: flex; align-items: center; gap: 24px; }
+    .nav-links { display: flex; align-items: center; gap: 24px; margin-left: auto;}
     .nav-links a.nav-item {
       text-decoration: none; color: var(--text-secondary);
       font-size: 0.95rem; font-weight: 600;
@@ -242,7 +248,8 @@
     .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
 
     .section-header { margin-bottom: 32px; }
-    .section-header h2 { font-size: 1.75rem; display: flex; align-items: center; gap: 10px; }
+    .section-header h2 { font-size: 1.75rem; /*line-height: 1.26;*/ display: flex; align-items: baseline; gap: 10px; }
+    .section-header svg { transform: translateY(2px);}
     .section-header p { color: var(--text-secondary); margin-top: 6px; font-size: 1rem; }
 
     /* 3. 專案逐步條列式顯示 */
@@ -265,7 +272,7 @@
     }
     .project-row:hover { border-color: var(--accent); }
 
-    @media (min-width: 768px) {
+    @media (min-width: 992px) {
       .project-row {
         flex-direction: row;
         align-items: flex-start;
@@ -288,7 +295,7 @@
       justify-content: center;
       padding: 8px;
     }
-    @media (min-width: 768px) {
+    @media (min-width: 992px) {
       .project-thumb {
         width: 280px;
         min-height: 200px;
@@ -312,10 +319,10 @@
       font-size: 0.8rem; font-weight: 700; color: var(--accent);
       text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 6px;
     }
-    .project-body h3 { font-size: 1.35rem; margin-bottom: 10px; }
+    .project-body h3 { font-size: 1.35rem; /*line-height: 1.26;*/ margin-bottom: 10px; }
     .project-summary {
       color: var(--text-secondary);
-      font-size: 1rem;
+      font-size: 1rem; text-align: justify;
       margin-bottom: 16px;
     }
     .gpu-note {
@@ -458,7 +465,7 @@
       border-left: 4px solid var(--accent); border-radius: 14px; padding: 24px 28px;
       box-shadow: var(--shadow);
     }
-    .exp-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .exp-top { display: flex; justify-content: space-between; flex-wrap: wrap; column-gap: 8px; margin-bottom: 12px; }
     .exp-top h3 { font-size: 1.25rem; }
     .exp-period { color: var(--accent); font-weight: 700; font-size: 0.98rem; }
     .exp-item ul {
@@ -467,7 +474,7 @@
       font-size: 17px;
       line-height: 1.75;
     }
-    .exp-item li { margin-bottom: 8px; }
+    .exp-item li { margin-bottom: 8px; text-align: justify; }
 
     /* Footer（全斷點垂直堆疊不擠壓：~576: 1/2/3/5/4；576~ / 768~ / 992~: 1 2 / 3 / 5 / 4） */
     footer {
@@ -668,7 +675,7 @@
         </div>
         <div class="profile-title-group">
           <h1>蕭文婷</h1>
-          <p class="profile-subtitle">Sara Hsiao｜六年前端實戰 × 雲端 AI 應用開發</p>
+          <p class="profile-subtitle">Sara Hsiao｜<br class="d-sm-none">六年前端實戰 × 雲端 AI 應用開發</p>
         </div>
       </div>
 
@@ -676,11 +683,11 @@
       <div class="about-frame">
         <ul class="about-list">
           <li>
-            <i data-lucide="check-circle-2"></i>
+            <i data-lucide="check"></i>
             <span>具備從 UI/UX 規劃、前端切版到第三方 API 串接的完整開發實力，曾獨立交付多項大型客製化專案（涵蓋金融、政府與知名商業品牌，維持 100% 準時交付紀錄）。</span>
           </li>
           <li>
-            <i data-lucide="check-circle-2"></i>
+            <i data-lucide="check"></i>
             <span>近期專精於 FastAPI、Gemini API、Docker 與 GCP Cloud Run 雲端部署，獨立完成 <a href="#proj-eco" class="about-jump-link">ESG 永續碳盤查系統（Eco-Agent）</a> 及 <a href="#proj-stock" class="about-jump-link">台股新聞情緒分析戰情室</a>，擅長將 LLM 技術轉化為具備防護機制與商業價值的穩定產品。</span>
           </li>
         </ul>
@@ -705,7 +712,7 @@
     <!-- 3. 專案部分 -->
     <section id="projects">
       <div class="section-header">
-        <h2><i data-lucide="cpu" size="26" style="color: var(--accent);"></i> AI Projects / 實戰專案作品</h2>
+        <h2><i data-lucide="cpu" size="26" style="color: var(--accent);"></i> AI Projects / <br class="d-sm-none">實戰專案作品</h2>
         <p>點擊任一圖片可放大檢視細節；點擊「查看技術」可展開完整系統架構與工程防禦實作。</p>
       </div>
 
@@ -932,7 +939,7 @@
     <!-- 4. Experience / 實戰工作經歷 -->
     <section id="experience">
       <div class="section-header">
-        <h2><i data-lucide="briefcase" size="26" style="color: var(--accent);"></i> Experience / 實戰工作經歷</h2>
+        <h2><i data-lucide="briefcase" size="26" style="color: var(--accent);"></i> Experience / <br class="d-sm-none">實戰工作經歷</h2>
       </div>
       <div class="exp-list">
         <div class="exp-item">
