@@ -674,7 +674,40 @@
       .floating-dock { right: 10px; }
       .dock-item { width: 42px; height: 42px; }
     }
+
+    /* ===== GSAP 捲動動畫用 ===== */
+    .scroll-progress {
+      position: absolute; left: 0; bottom: -1px; width: 100%; height: 3px;
+      background: var(--accent); transform: scaleX(0); transform-origin: left center;
+      pointer-events: none;
+    }
+    .nav-inner { transition: padding 0.3s ease; }
+    header { transition: box-shadow 0.3s ease; }
+    header.is-scrolled { box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08); }
+    header.is-scrolled .nav-inner { padding-top: 10px; padding-bottom: 10px; }
+    .exp-item { position: relative; }
+    /* 左側綠線改畫在卡片內部，用 overflow: hidden 讓它跟著圓角裁切 */
+    .js-motion .exp-item { border-left: 0; padding-left: 32px; overflow: hidden; }
+    .js-motion .exp-item::before, .js-motion .exp-item::after {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+    }
+    .js-motion .exp-item::after { background: var(--border-color); }
+    .js-motion .exp-item::before {
+      background: var(--accent); z-index: 1;
+      transform: scaleY(var(--fill, 1)); transform-origin: top center;
+    }
+    /* 動畫播放前先藏起來，避免閃一下 */
+    .js-motion .hero .section-eyebrow, .js-motion .avatar-circle,
+    .js-motion .profile-title-group h1, .js-motion .profile-subtitle,
+    .js-motion .about-frame, .js-motion .cert-link, .js-motion .cta-group .btn,
+    .js-motion #projects .section-header, .js-motion #experience .section-header,
+    .js-motion .project-row, .js-motion .exp-item, .js-motion .footer-stack > * {
+      visibility: hidden;
+    }
   </style>
+  <script>
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js-motion');
+  </script>
 </head>
 <body>
 
@@ -1156,6 +1189,178 @@
         }
       }
     });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+  <script src="/index.js"></script>
+  <script>
+/* =========================================================
+   Sara Hsiao 作品集 — GSAP 捲動動畫
+   需求：gsap 3.15+、ScrollTrigger（放在原本 <script> 之後載入）
+   ========================================================= */
+(function () {
+  const root = document.documentElement;
+
+  // GSAP 沒載入成功時，把預先隱藏的元素放出來，避免畫面空白
+  if (!window.gsap || !window.ScrollTrigger) {
+    root.classList.remove('js-motion');
+    return;
+  }
+
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.defaults({ ease: 'power3.out', duration: 0.8 });
+
+  const mm = gsap.matchMedia();
+
+  /* ---------- 0. 所有裝置都有、不影響閱讀的效果 ---------- */
+
+  // 0-1 頁首下方的捲動進度條
+  const bar = document.createElement('div');
+  bar.className = 'scroll-progress';
+  document.querySelector('header').appendChild(bar);
+  gsap.to(bar, {
+    scaleX: 1,
+    ease: 'none',
+    scrollTrigger: { start: 0, end: 'max', scrub: 0.3 }
+  });
+
+  // 0-2 捲動超過 80px 時，頁首收窄並加陰影
+  ScrollTrigger.create({
+    start: 80,
+    end: 'max',
+    toggleClass: { targets: 'header', className: 'is-scrolled' }
+  });
+
+  /* ---------- 1. 只在使用者沒有關閉動畫時才播放 ---------- */
+  mm.add({
+    motion: '(prefers-reduced-motion: no-preference)',
+    desktop: '(min-width: 992px)'
+  }, (ctx) => {
+    const { motion, desktop } = ctx.conditions;
+
+    if (!motion) {
+      root.classList.remove('js-motion');
+      return;
+    }
+
+    // 1-1 Hero 進場（載入時依序出現）
+    const hero = gsap.timeline({ defaults: { duration: 0.7 } });
+    hero
+      .fromTo('.hero .section-eyebrow', { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0 })
+      .fromTo('.avatar-circle',
+        { autoAlpha: 0, scale: 0.6, rotate: -12 },
+        { autoAlpha: 1, scale: 1, rotate: 0, ease: 'back.out(1.7)', duration: 0.9 }, '-=0.4')
+      .fromTo('.profile-title-group h1',
+        { autoAlpha: 0, y: 24, clipPath: 'inset(0 100% 0 0)' },
+        { autoAlpha: 1, y: 0, clipPath: 'inset(0 0% 0 0)', ease: 'power4.out' }, '-=0.5')
+      .fromTo('.profile-subtitle', { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0 }, '-=0.4')
+      .fromTo('.about-frame', { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0 }, '-=0.3')
+      .fromTo('.about-list li', { autoAlpha: 0, x: -20 }, { autoAlpha: 1, x: 0, stagger: 0.12 }, '-=0.4')
+      .fromTo('.cert-link, .cta-group .btn',
+        { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, stagger: 0.08 }, '-=0.3');
+
+    // 1-2 Hero 往上捲走時，頭像區輕微視差＋淡出
+    gsap.to('.profile-header', {
+      yPercent: -25,
+      opacity: 0.35,
+      ease: 'none',
+      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
+    });
+
+    // 1-3 各區塊標題：由左往右「擦出」＋說明文字浮上
+    gsap.utils.toArray('#projects .section-header, #experience .section-header').forEach((head) => {
+      gsap.timeline({ scrollTrigger: { trigger: head, start: 'top 85%', once: true } })
+        .fromTo(head, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01 })
+        .fromTo(head.querySelector('h2'),
+          { clipPath: 'inset(0 100% 0 0)', y: 10 },
+          { clipPath: 'inset(0 0% 0 0)', y: 0, duration: 1, ease: 'power4.inOut' })
+        .fromTo(head.querySelectorAll('p'), { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0 }, '-=0.4');
+    });
+
+    // 1-4 專案卡片：卡片浮上 → 縮圖滑入 → 內文依序出現 → 截圖逐張彈出
+    gsap.utils.toArray('.project-row').forEach((row) => {
+      const tl = gsap.timeline({ scrollTrigger: { trigger: row, start: 'top 82%', once: true } });
+      tl.fromTo(row, { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0 })
+        .fromTo(row.querySelector('.project-thumb'),
+          { autoAlpha: 0, x: desktop ? -40 : 0, scale: 0.95 },
+          { autoAlpha: 1, x: 0, scale: 1 }, '-=0.5')
+        .fromTo(row.querySelectorAll('.card-tag, h3, .project-summary'),
+          { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, stagger: 0.1 }, '-=0.55')
+        .fromTo(row.querySelectorAll('.gallery-item'),
+          { autoAlpha: 0, y: 24, scale: 0.92 },
+          { autoAlpha: 1, y: 0, scale: 1, stagger: 0.08, ease: 'back.out(1.6)' }, '-=0.4')
+        .fromTo(row.querySelectorAll('.project-controls > *'),
+          { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, stagger: 0.08 }, '-=0.3');
+
+      // 桌機版：縮圖跟著捲動有一點點視差（往上慢慢飄）
+      if (desktop) {
+        gsap.fromTo(row.querySelector('.project-thumb'),
+          { y: 30 },
+          { y: -30, ease: 'none',
+            scrollTrigger: { trigger: row, start: 'top bottom', end: 'bottom top', scrub: true } });
+      }
+    });
+
+    // 1-5 工作經歷：卡片從左滑入，左側綠色邊線跟著捲動「長出來」
+    gsap.utils.toArray('.exp-item').forEach((item, i) => {
+      gsap.fromTo(item,
+        { autoAlpha: 0, x: -50 },
+        { autoAlpha: 1, x: 0, delay: i * 0.05,
+          scrollTrigger: { trigger: item, start: 'top 85%', once: true } });
+
+      gsap.fromTo(item, { '--fill': 0 }, {
+        '--fill': 1,
+        ease: 'none',
+        scrollTrigger: { trigger: item, start: 'top 80%', end: 'bottom 60%', scrub: 0.5 }
+      });
+
+      gsap.fromTo(item.querySelectorAll('li'),
+        { autoAlpha: 0, y: 12 },
+        { autoAlpha: 1, y: 0, stagger: 0.12,
+          scrollTrigger: { trigger: item, start: 'top 75%', once: true } });
+    });
+
+    // 1-6 頁尾聯絡資訊：逐項浮上，聯絡連結像按鈕一樣彈出
+    gsap.timeline({ scrollTrigger: { trigger: '#contact', start: 'top 90%', once: true } })
+      .fromTo('.footer-stack > *', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, stagger: 0.1 })
+      .fromTo('.footer-links a',
+        { autoAlpha: 0, scale: 0.8 },
+        { autoAlpha: 1, scale: 1, stagger: 0.06, ease: 'back.out(2)' }, '-=0.3');
+
+    // 1-7 右側懸浮工具列：離開 Hero 後才從右邊滑進來
+    gsap.fromTo('.floating-dock .dock-item:not(#backToTop)',
+      { x: 80, autoAlpha: 0 },
+      { x: 0, autoAlpha: 1, stagger: 0.06, duration: 0.5,
+        scrollTrigger: { trigger: '#projects', start: 'top 70%', toggleActions: 'play none none reverse' } });
+
+    return () => root.classList.remove('js-motion');
+  });
+
+  /* ---------- 2. 「查看技術」展開時的小動畫 ---------- */
+  const originalToggle = window.toggleTech;
+  window.toggleTech = function (id, btn) {
+    originalToggle(id, btn);
+    const panel = document.getElementById(id);
+    if (panel.classList.contains('open') &&
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      gsap.fromTo(panel.querySelectorAll('li'),
+        { autoAlpha: 0, x: -12 }, { autoAlpha: 1, x: 0, stagger: 0.07, duration: 0.45 });
+      gsap.fromTo(panel.querySelectorAll('.tech-stack span'),
+        { autoAlpha: 0, scale: 0.7 },
+        { autoAlpha: 1, scale: 1, stagger: 0.04, duration: 0.4, ease: 'back.out(2)', delay: 0.15 });
+    }
+    ScrollTrigger.refresh(); // 頁面高度改變了，重新計算所有觸發點
+  };
+  const originalClose = window.closeTech;
+  window.closeTech = function (id) {
+    originalClose(id);
+    ScrollTrigger.refresh();
+  };
+
+  // 圖片全部載入後再算一次位置，避免觸發點偏移
+  window.addEventListener('load', () => ScrollTrigger.refresh());
+})();
+
   </script>
 </body>
 </html>
