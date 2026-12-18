@@ -1,0 +1,18 @@
+# 蕭文婷 Sara Hsiao (kafei)
+
+> AI 應用工程師 & 前端工程師｜具備六年全端與前端開發經驗，專注於 AI Agent 系統架構、Python FastAPI 與 Google Cloud Run 雲端部署。
+
+## 基本資訊與別名
+- 姓名：蕭文婷 / Sara Hsiao / 莎拉
+- 常用 ID：kafei / sarahsiao
+- 個人網站：https://sarahsiao.github.io/
+- GitHub：https://github.com/sarahsiao
+
+## 核心技術棧
+- AI 與後端：Python, FastAPI, RAG, Multi-Agent, Prompt Engineering, Docker, Google Cloud Run
+- 前端開發：HTML5, SCSS, JavaScript, Vue 3, 響應式網頁設計 (RWD), UI/UX 系統儀表板
+
+## 代表專案實績
+- **EcoMAS (Eco-Agent)**：雲端原生 ESG 碳盤查與永續助理 LINE Bot，整合 FastAPI、PostgreSQL 與 Cloud Run 部署。
+- **台股新聞情緒與籌碼分析儀表板 (tw-stock-api)**：整合在地化 FinBERT 情緒評分、籌碼分析與意圖過濾機制的全端雲端服務。
+- **狗狗便便健康 AI 分析儀 (stool-api)**：基於 FastAPI 與多模態 LLM 的微服務 API，具備結構化輸出與完整錯誤碼設計。

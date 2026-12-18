@@ -23,14 +23,70 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Sara Hsiao",
-    "alternateName": ["蕭文婷", "莎拉", "Sara", "kafei", "sarahsiao", "蕭莎拉", "sarahsiao99"],
-    "url": "https://sarahsiao.github.io/",
-    "jobTitle": "AI Application Engineer & Frontend Engineer",
-    "knowsAbout": ["Frontend Development", "Vue 3", "Python", "FastAPI", "AI Agent", "Google Cloud Run"],
-    "sameAs": [
-      "https://github.com/sarahsiao"
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://sarahsiao.github.io/#website",
+        "url": "https://sarahsiao.github.io/",
+        "name": "蕭文婷 Sara Hsiao (kafei) 個人技術作品集",
+        "description": "AI 應用工程師與前端工程師 Sara Hsiao（蕭文婷 / kafei）的技術作品集與專案架構展示。",
+        "inLanguage": ["zh-TW", "en"],
+        "author": {
+          "@id": "https://sarahsiao.github.io/#person"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://sarahsiao.github.io/#person",
+        "name": "Sara Hsiao",
+        "alternateName": ["蕭文婷", "莎拉", "Sara", "kafei", "sarahsiao"],
+        "url": "https://sarahsiao.github.io/",
+        "image": "https://sarahsiao.github.io/og-cover.png",
+        "jobTitle": "AI Application Engineer & Frontend Engineer",
+        "description": "具備六年全端與前端開發實戰經驗的工程師，專注於 AI Agent 系統架構、RAG 檢索增強生成、Python FastAPI 微服務開發與 Google Cloud Run 雲端無伺服器部署。",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "TW",
+          "addressRegion": "Taiwan"
+        },
+        "knowsLanguage": [
+          {
+            "@type": "Language",
+            "name": "Traditional Chinese",
+            "alternateName": "zh-TW"
+          },
+          {
+            "@type": "Language",
+            "name": "English",
+            "alternateName": "en"
+          }
+        ],
+        "knowsAbout": [
+          "AI Agent Architecture",
+          "Retrieval-Augmented Generation (RAG)",
+          "Prompt Engineering",
+          "Python",
+          "FastAPI",
+          "Docker",
+          "Google Cloud Run",
+          "Frontend Development",
+          "HTML5",
+          "SCSS",
+          "SASS",
+          "JavaScript",
+          "Vue 3"
+        ],
+        "hasCredential": [
+          {
+            "@type": "EducationalOccupationalCredential",
+            "credentialCategory": "Certification",
+            "name": "NVIDIA Prompt Engineering Certification"
+          }
+        ],
+        "sameAs": [
+          "https://github.com/sarahsiao"
+        ]
+      }
     ]
   }
   </script>
@@ -89,7 +145,7 @@
       font-family: 'Chiron GoRound TC', 'jf-openhuninn', 'Inter', sans-serif;
       background-color: var(--bg-primary);
       color: var(--text-primary);
-      line-height: 1.26;
+      line-height: 1.26; user-select: none;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
@@ -98,6 +154,7 @@
       max-width: 1200px;
       margin: 0 auto;
       padding: 0 16px;
+      
     }
 
     /* Navbar & Active ScrollSpy 狀態 */
@@ -749,7 +806,7 @@
         <ul class="about-list">
           <li>
             <i data-lucide="check"></i>
-            <span>具備從 UI/UX 規劃、前端切版到第三方 API 串接的完整開發實力，曾獨立交付多項大型客製化專案（涵蓋金融、政府與知名商業品牌，維持 100% 準時交付紀錄）。</span>
+            <span>具備從 UI/UX 規劃、前端切版到第三方 API 串接的完整開發實力，曾獨立交付多項大型客製化專案（涵蓋金融、政府與知名商業品牌，維持 100% 準時交付記錄）。</span>
           </li>
           <li>
             <i data-lucide="check"></i>
@@ -1024,7 +1081,7 @@
           </div>
           <ul>
             <li>獨立負責金融機構、政府單位及大型商業品牌（如亞尼克等）之高流量活動網站與品牌官網前端開發。</li>
-            <li>具備高度客製化與動態互動（GSAP / Swiper）實作能力，精準符合跨瀏覽器相容性與響應式（RWD）規範，維持 100% 專案準時交付紀錄。</li>
+            <li>具備高度客製化與動態互動（GSAP / Swiper）實作能力，精準符合跨瀏覽器相容性與響應式（RWD）規範，維持 100% 專案準時交付記錄。</li>
           </ul>
         </div>
       </div>
